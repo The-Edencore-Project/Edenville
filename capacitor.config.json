@@ -1,0 +1,6 @@
+{
+  "appId": "com.edencore.edenville",
+  "appName": "Edenville",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
