@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rooftop Gardener</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="garden-canvas"></canvas>
+        
+        <div id="ui-overlay">
+            <div id="time-display">
+                <span id="time-icon">🌅</span>
+                <span id="day-season">Day 1 · Spring</span>
+            </div>
+            
+            <div id="story-modal" class="hidden">
+                <div class="story-content">
+                    <h3 id="flower-name"></h3>
+                    <p id="flower-story"></p>
+                    <button id="close-story">Close</button>
+                </div>
+            </div>
+            
+            <div id="toolbar">
+                <button id="water-btn" title="Water">💧</button>
+                <button id="seed-btn" title="Plant">🌱</button>
+                <button id="wait-btn" title="Wait">☁️</button>
+            </div>
+            
+            <div id="message" class="hidden"></div>
+        </div>
+    </div>
+    <script src="stories.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
