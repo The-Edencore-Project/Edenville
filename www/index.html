@@ -7,12 +7,19 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background: #111;
+            background: #0a0208;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             overflow: hidden;
+        }
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            max-width: 600px;
+            max-height: 900px;
         }
         canvas {
             width: 100%;
@@ -22,7 +29,9 @@
     </style>
 </head>
 <body>
-    <canvas id="edenville"></canvas>
+    <div id="game-container">
+        <canvas id="edenville"></canvas>
+    </div>
     <script src="game.js"></script>
 </body>
 </html>
