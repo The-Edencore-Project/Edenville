@@ -4,125 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Edenville</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Georgia, 'Times New Roman', serif; }
-        body {
-            background: #0a0208;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            overflow: hidden;
-        }
-        #game-container {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            max-width: 600px;
-            max-height: 900px;
-            overflow: hidden;
-        }
-        canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-        
-        /* THE STORY OVERLAY */
-        #story-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(10, 2, 8, 0.9);
-            backdrop-filter: blur(6px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.8s ease;
-            z-index: 10;
-        }
-        #story-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .story-panel {
-            background: linear-gradient(145deg, #1e1128, #2a1b38);
-            border: 1px solid #4a2b5c;
-            padding: 30px 25px;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 450px;
-            height: 80%;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 0 20px rgba(232, 106, 51, 0.1);
-            color: #f0d5b8;
-            position: relative;
-            overflow: hidden;
-        }
-        .story-panel h2 {
-            color: #ffb347;
-            font-size: 22px;
-            margin-bottom: 20px;
-            text-shadow: 0 0 10px rgba(255, 179, 71, 0.3);
-            flex-shrink: 0;
-        }
-        #story-content-container {
-            flex-grow: 1;
-            overflow-y: hidden;
-            position: relative;
-            transition: overflow-y 0.3s;
-        }
-        #story-content-container.scroll-mode {
-            overflow-y: auto;
-        }
-        .story-paragraph {
-            line-height: 1.9;
-            font-size: 17px;
-            margin-bottom: 20px;
-            color: #e0d0e0;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        .story-paragraph.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        #tap-hint {
-            text-align: center;
-            color: #7a6878;
-            font-size: 13px;
-            margin-top: 10px;
-            flex-shrink: 0;
-            transition: opacity 0.3s;
-        }
-        #close-story {
-            background: #4a2b5c;
-            color: #ffd166;
-            border: 1px solid #ffd166;
-            padding: 10px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 15px;
-            font-family: inherit;
-            transition: all 0.2s;
-            margin-top: 15px;
-            flex-shrink: 0;
-            align-self: center;
-        }
-        #close-story:hover {
-            background: #ffd166;
-            color: #1e1128;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="game-container">
         <canvas id="edenville"></canvas>
         
+        <!-- Story UI -->
         <div id="story-overlay">
             <div class="story-panel" id="story-panel">
                 <h2 id="story-title"></h2>
@@ -135,7 +23,6 @@
         </div>
     </div>
     
-    <!-- Point to the new modular entry point -->
-    <script type="module" src="game/main.js"></script>
+    <script src="game.js"></script>
 </body>
 </html>
