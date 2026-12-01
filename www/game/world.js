@@ -1,6 +1,4 @@
-import { COLORS } from './config.js';
-
-export const World = {
+const World = {
     canvas: null,
     ctx: null,
     locations: {
@@ -57,13 +55,10 @@ export const World = {
     drawBuildings(arthurState) {
         const ctx = this.ctx;
         ctx.fillStyle = COLORS.buildingDark;
-        // Left Building (Bakery)
         ctx.fillRect(0, this.canvas.height * 0.30, this.canvas.width * 0.20, this.canvas.height * 0.40);
         ctx.fillRect(this.canvas.width * 0.15, this.canvas.height * 0.42, this.canvas.width * 0.15, this.canvas.height * 0.28);
-        // Right Building (Home)
         ctx.fillRect(this.canvas.width * 0.75, this.canvas.height * 0.38, this.canvas.width * 0.25, this.canvas.height * 0.32);
         
-        // BAKERY DOOR
         const doorGlow = arthurState === 'working' ? 0.9 : 0.3;
         ctx.fillStyle = `rgba(255, 209, 102, ${doorGlow})`;
         ctx.fillRect(this.locations.bakery.x, this.locations.bakery.y - 40, 24, 40);
@@ -72,7 +67,6 @@ export const World = {
         ctx.fillRect(this.locations.bakery.x, this.locations.bakery.y - 40, 24, 40); 
         ctx.shadowBlur = 0;
 
-        // HOME DOOR
         ctx.fillStyle = `rgba(255, 209, 102, 0.2)`;
         ctx.fillRect(this.locations.home.x, this.locations.home.y - 40, 24, 40);
     },
