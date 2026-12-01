@@ -15,7 +15,7 @@ Old Mr. Fernandez grows wildflowers on the flat roof above the bakery. Nobody kn
 
 The garden isn't about flowers. It's about remembering people gently.`;
 
-export function parseMarkdown(md) {
+function parseMarkdown(md) {
     const parts = md.split('---');
     const metaLines = parts[1].trim().split('\n');
     const rawContent = parts[2].trim();
@@ -36,7 +36,7 @@ export function parseMarkdown(md) {
     return { meta, paragraphs, speaker };
 }
 
-export const StoryEngine = {
+const StoryEngine = {
     data: parseMarkdown(RAW_MARKDOWN),
     isOpen: false,
     currentParagraphIndex: 0,
@@ -77,7 +77,6 @@ export const StoryEngine = {
     }
 };
 
-// UI Event Listeners
 document.getElementById('story-panel').addEventListener('click', (e) => {
     if (e.target.id === 'story-content-container' && e.target.classList.contains('scroll-mode')) return; 
     StoryEngine.revealNext();
