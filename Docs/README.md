@@ -1,0 +1,1 @@
+Edenville is a compact living town sandbox built on the Edenflow Neuro-Symbolic Framework. Watch an entire town operate in real time as citizens follow routines, traffic moves through the streets, and emergency services respond dynamically to events. Every agent is governed by the world's core symbolic rule system, creating a believable, persistent simulation. 🚦🚓🏡✨
