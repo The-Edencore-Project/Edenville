@@ -1,14 +1,47 @@
-/* ... (keep all the existing styles for body, canvas, etc.) */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: Georgia, 'Times New Roman', serif; 
+}
+
+body {
+    background: #0a0208;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 600px;
+    max-height: 900px;
+    overflow: hidden;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
 
 /* THE STORY OVERLAY */
 #story-overlay {
     position: absolute;
     top: 0; left: 0; width: 100%; height: 100%;
-    background: transparent; /* Changed from dark background */
-    backdrop-filter: none;   /* Changed from blur */
+    background: transparent;
     display: flex;
     justify-content: center;
-    align-items: flex-end; /* Align to bottom */
+    align-items: flex-end; /* Pushes panel to bottom */
     padding: 20px;
     opacity: 0;
     pointer-events: none;
@@ -28,14 +61,69 @@
     border-radius: 12px;
     width: 100%;
     max-width: 450px;
-    height: 40%; /* Takes up bottom 40% of screen */
+    height: 40%;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 -10px 40px rgba(0,0,0,0.6), inset 0 0 20px rgba(232, 106, 51, 0.1);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 0 20px rgba(232, 106, 51, 0.1);
     color: #f0d5b8;
     position: relative;
     overflow: hidden;
-    margin-bottom: 20px; /* Slight lift from the bottom edge */
+    margin-bottom: 20px;
 }
 
-/* ... (keep the rest of the styles for h2, p, button, etc.) */
+.story-panel h2 {
+    color: #ffb347;
+    font-size: 20px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255, 179, 71, 0.3);
+    flex-shrink: 0;
+}
+
+#story-content-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    position: relative;
+}
+
+.story-paragraph {
+    line-height: 1.7;
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #e0d0e0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.story-paragraph.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#tap-hint {
+    text-align: center;
+    color: #7a6878;
+    font-size: 12px;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+#close-story {
+    background: #4a2b5c;
+    color: #ffd166;
+    border: 1px solid #ffd166;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.2s;
+    margin-top: 10px;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+#close-story:hover {
+    background: #ffd166;
+    color: #1e1128;
+}
