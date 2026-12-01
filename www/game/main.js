@@ -44,12 +44,24 @@ function animate(t) {
     
     Arthur.update(gameTime, World.locations);
     
-    World.ctx.clearRect(0, 0, World.canvas.width, World.canvas.height);
+    const ctx = World.ctx;
+    ctx.clearRect(0, 0, World.canvas.width, World.canvas.height);
+    
+    // Draw world in depth order
     World.drawSky(t); 
+    World.drawBridge();
     World.drawBuildings(Arthur.state); 
+    World.drawStation();
+    World.drawPolesAndWires();
     World.drawGround();
-    Arthur.draw(World.ctx);
+    
+    // Draw actors
+    Arthur.draw(ctx);
     World.drawFirefly(t, StoryEngine.isOpen, Arthur.state);
+    
+    // Draw foreground lampposts
+    World.drawLamppost(World.canvas.width * 0.08, World.canvas.height * 0.75, 1.1, t);
+    World.drawLamppost(World.canvas.width * 0.92, World.canvas.height * 0.74, 0.9, t);
     
     requestAnimationFrame(animate);
 }
